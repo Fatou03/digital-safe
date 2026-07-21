@@ -1,0 +1,65 @@
+{
+  "realm": "coffre-fort",
+  "enabled": true,
+  "displayName": "Coffre Fort Numerique",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "rememberMe": true,
+  "smtpServer": {
+    "host": "mailhog",
+    "port": "1025",
+    "from": "no-reply@coffre.local",
+    "fromDisplayName": "Coffre Fort Numerique",
+    "ssl": "false",
+    "starttls": "false",
+    "auth": "false"
+  },
+  "roles": {
+    "realm": [
+      { "name": "INDIVIDUAL" },
+      { "name": "ORG_SUPER_ADMIN" },
+      { "name": "ORG_ADMIN" },
+      { "name": "ORG_MANAGER" },
+      { "name": "ORG_CONSULTANT" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "coffre-api-client",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "directAccessGrantsEnabled": true,
+      "redirectUris": [
+        "http://localhost",
+        "http://localhost/*",
+        "http://localhost:*",
+        "http://localhost:*/*",
+        "http://127.0.0.1",
+        "http://127.0.0.1/*",
+        "http://127.0.0.1:*",
+        "http://127.0.0.1:*/*"
+      ],
+      "webOrigins": [
+        "*"
+      ],
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false
+    },
+    {
+      "clientId": "coffre-admin-service",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "80x4XYbFBXI9Tu0m9PHGMrc3EowMOlCH",
+      "serviceAccountsEnabled": true,
+      "authorizationServicesEnabled": false,
+      "redirectUris": [],
+      "webOrigins": [],
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false
+    }
+  ]
+}

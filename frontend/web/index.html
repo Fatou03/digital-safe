@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="A new Flutter project.">
+
+  <!-- Security Headers -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="X-Frame-Options" content="DENY">
+  <meta http-equiv="X-XSS-Protection" content="1; mode=block">
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+  
+  <!-- Content Security Policy (CSP) -->
+  <meta http-equiv="Content-Security-Policy" 
+        content="default-src 'self'; 
+                 script-src 'self' https://cdnjs.cloudflare.com https://www.gstatic.com 'unsafe-inline' 'unsafe-eval'; 
+                 style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; 
+                 img-src 'self' data: blob: https:; 
+                 font-src 'self' https://fonts.gstatic.com; 
+                 connect-src 'self' http://localhost:* https:; 
+                 object-src 'none'; 
+                 frame-ancestors 'none'; 
+                 base-uri 'self'; 
+                 form-action 'self';">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="coffre_ui">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>coffre_ui</title>
+  <link rel="manifest" href="manifest.json">
+
+  <!-- PDF.js library for pdfx plugin -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+  <script type="text/javascript">
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
+  </script>
+
+  <!-- Security: Disable Right-Click, Copy/Paste, Text Selection, Screenshots -->
+  <script>
+    // Désactiver clic droit
+    document.addEventListener('contextmenu', event => event.preventDefault());
+    
+    // Désactiver les raccourcis clavier sensibles
+    document.addEventListener('keydown', function(e) {
+      // Ctrl+C (copier), Ctrl+V (coller), Ctrl+X (couper), Ctrl+U (code source)
+      if (e.ctrlKey && (e.key === 'c' || e.key === 'v' || e.key === 'x' || e.key === 'u')) {
+        e.preventDefault();
+        return false;
+      }
+      // Ctrl+S (sauvegarder), Ctrl+P (imprimer)
+      if (e.ctrlKey && (e.key === 's' || e.key === 'p')) {
+        e.preventDefault();
+        return false;
+      }
+      // Ctrl+Shift+I (DevTools), Ctrl+Shift+J (Console), Ctrl+Shift+C (Inspector)
+      if (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) {
+        e.preventDefault();
+        return false;
+      }
+      // F12 (DevTools)
+      if (e.key === 'F12') {
+        e.preventDefault();
+        return false;
+      }
+      // PrintScreen (capture d'écran)
+      if (e.key === 'PrintScreen') {
+        e.preventDefault();
+        // Effacer le presse-papiers
+        navigator.clipboard.writeText('');
+        return false;
+      }
+    });
+    
+    // Désactiver la sélection de texte
+    document.addEventListener('selectstart', event => event.preventDefault());
+    
+    // Désactiver le drag & drop
+    document.addEventListener('dragstart', event => event.preventDefault());
+    
+    // Détection de changement de fenêtre (blur)
+    window.addEventListener('blur', function() {
+      console.log('Coffre: Window lost focus - security alert');
+      // Ici on pourrait déclencher un verrouillage automatique
+    });
+    
+    // Détection d'ouverture des DevTools (plus robuste)
+    let devtoolsOpen = false;
+    const threshold = 160;
+    setInterval(() => {
+      const widthThreshold = window.outerWidth - window.innerWidth > threshold;
+      const heightThreshold = window.outerHeight - window.innerHeight > threshold;
+      
+      if (widthThreshold || heightThreshold) {
+        if (!devtoolsOpen) {
+          devtoolsOpen = true;
+          console.clear();
+          console.log('%c⚠️ ATTENTION!', 'color: red; font-size: 40px; font-weight: bold;');
+          console.log('%cCette zone est réservée aux développeurs.', 'font-size: 20px;');
+          console.log('%cToute tentative d\'accès non autorisé est interdite et traçée.', 'font-size: 16px; color: red;');
+          
+          // Notification visuelle
+          document.body.innerHTML = '<div style="display:flex;justify-content:center;align-items:center;height:100vh;background:#1a1a1a;color:#ff4444;font-size:24px;text-align:center;padding:20px;">⚠️ ACCÈS SÉCURITÉ VIOLÉ<br><small>L\'application a été verrouillée pour des raisons de sécurité</small></div>';
+        }
+      } else {
+        devtoolsOpen = false;
+      }
+    }, 500);
+    
+    // Empêcher l'impression
+    window.addEventListener('beforeprint', function(e) {
+      e.preventDefault();
+      alert('L\'impression est désactivée pour des raisons de sécurité');
+      return false;
+    });
+    
+    console.log('%cCoffre Security Protections Active', 'color: green; font-size: 16px; font-weight: bold;');
+  </script>
+
+  <!-- Security: CSS to disable text selection and add watermark -->
+  <style>
+    /* Désactiver la sélection de texte globalement */
+    * {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+    
+    /* Autoriser la sélection uniquement dans les champs de saisie */
+    input, textarea {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+    }
+    
+    /* Empêcher le drag des images */
+    img {
+      -webkit-user-drag: none;
+      -khtml-user-drag: none;
+      -moz-user-drag: none;
+      -o-user-drag: none;
+      pointer-events: none;
+    }
+    
+    /* Filigrane de sécurité sur tout l'écran */
+    body::after {
+      content: "CONFIDENTIEL - NE PAS COPIER";
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-45deg);
+      font-size: 72px;
+      color: rgba(0, 0, 0, 0.03);
+      pointer-events: none;
+      z-index: 999999;
+      white-space: nowrap;
+    }
+    
+    /* Empêcher l'impression */
+    @media print {
+      * {
+        display: none !important;
+      }
+      body::before {
+        content: "L'impression est désactivée pour des raisons de sécurité";
+        display: block !important;
+        font-size: 24px;
+        text-align: center;
+        margin-top: 50vh;
+        color: #ff4444;
+      }
+    }
+  </style>
+</head>
+<body>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

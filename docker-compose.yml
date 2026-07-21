@@ -1,0 +1,112 @@
+# Arret : docker compose down --remove-orphans  (evite reseau "still in use" et conteneurs orphelins sur les ports)
+services:
+  postgres:
+    image: postgres:15
+    command: ["postgres", "-c", "max_connections=200"]
+    environment:
+      POSTGRES_DB: coffre_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d coffre_db"]
+      interval: 5s
+      timeout: 5s
+      start_period: 30s
+      retries: 20
+
+  minio:
+    image: minio/minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ACCESS_KEY:-coffre_minio}
+      MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY:-featen102003}
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+  
+  minio_init:
+    image: minio/mc
+    depends_on:
+      - minio
+    entrypoint: /bin/sh
+    command:
+      - -c
+      - |
+        i=0
+        until mc alias set coffre http://minio:9000 ${MINIO_ACCESS_KEY:-coffre_minio} ${MINIO_SECRET_KEY:-featen102003}; do
+          i=$((i+1))
+          if [ $$i -gt 60 ]; then exit 1; fi
+          sleep 2
+        done
+        mc mb -p coffre/coffre-fort || true
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:22.0.1
+    command: start-dev --import-realm
+    environment:
+      KEYCLOAK_ADMIN: ${KEYCLOAK_ADMIN_USERNAME:-admin}
+      KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-admin}
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/coffre_db
+      KC_DB_USERNAME: postgres
+      KC_DB_PASSWORD: password
+      KC_DB_POOL_INITIAL_SIZE: 5
+      KC_DB_POOL_MAX_SIZE: 50
+      KC_HOSTNAME_STRICT: "false"
+      KC_HOSTNAME_URL: http://localhost:8084
+      KC_HOSTNAME_ADMIN_URL: http://localhost:8084
+      KC_HTTP_RELATIVE_PATH: /
+    ports:
+      - "8084:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mailhog:
+        condition: service_started
+    volumes:
+      - ./keycloak-realm-export.json:/opt/keycloak/data/import/realm.json
+
+  mailhog:
+    image: mailhog/mailhog:v1.0.1
+    ports:
+      - "${MAILHOG_SMTP_PORT:-2525}:1025"
+      - "8025:8025"
+
+#  backend:
+#    build: ./backend
+#    environment:
+#      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/coffre_db
+#      SPRING_DATASOURCE_USERNAME: postgres
+#      SPRING_DATASOURCE_PASSWORD: password
+#      KEYCLOAK_AUTH_SERVER_URL: http://keycloak:8080
+#      KEYCLOAK_REALM: coffre-fort
+#      KEYCLOAK_CLIENT_ID: coffre-admin-service
+#      KEYCLOAK_CLIENT_SECRET: 80x4XYbFBXI9Tu0m9PHGMrc3EowMOlCH
+#      KEYCLOAK_ADMIN_USERNAME: admin
+#      KEYCLOAK_ADMIN_PASSWORD: admin
+#      KEYCLOAK_ADMIN_REALM: master
+#      KEYCLOAK_ADMIN_CLIENT_ID: admin-cli
+#      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: http://localhost:8084/realms/coffre-fort
+#      APP_SECURITY_JWT_EXPECTED_ISSUER: http://localhost:8084/realms/coffre-fort
+#      APP_SECURITY_JWT_JWK_SET_URI: http://keycloak:8080/realms/coffre-fort/protocol/openid-connect/certs
+#      MINIO_URL: http://minio:9000
+#      MINIO_ACCESS_KEY: coffre_minio
+#      MINIO_SECRET_KEY: featen102003
+#      MINIO_BUCKET: coffre-fort
+#    ports:
+#      - "8082:8082"
+#    depends_on:
+#      postgres:
+#        condition: service_healthy
+#      keycloak:
+#        condition: service_started
+
+volumes:
+  postgres_data:
+  minio_data:

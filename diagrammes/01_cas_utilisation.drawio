@@ -1,0 +1,96 @@
+<mxfile host="app.diagrams.net" modified="2026-04-24T13:30:00.000Z" agent="Qoder AI" version="24.0.0" type="device">
+  <diagram id="use-case-diagram" name="Cas d'Utilisation">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- Système -->
+        <mxCell id="2" value="Coffre-Fort Numérique" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=16;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="200" y="100" width="450" height="600" as="geometry" />
+        </mxCell>
+        
+        <!-- Acteur: Utilisateur -->
+        <mxCell id="3" value="Utilisateur" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14" vertex="1" parent="1">
+          <mxGeometry x="80" y="350" width="60" height="90" as="geometry" />
+        </mxCell>
+        
+        <!-- Acteur: Admin Organisation -->
+        <mxCell id="4" value="Admin&#xa;Organisation" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14" vertex="1" parent="1">
+          <mxGeometry x="720" y="250" width="60" height="90" as="geometry" />
+        </mxCell>
+        
+        <!-- Use Case 1 -->
+        <mxCell id="5" value="S'authentifier&#xa;(OAuth2/OIDC)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12" vertex="1" parent="1">
+          <mxGeometry x="280" y="130" width="140" height="70" as="geometry" />
+        </mxCell>
+        
+        <!-- Use Case 2 -->
+        <mxCell id="6" value="Gérer ses&#xa;documents" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12" vertex="1" parent="1">
+          <mxGeometry x="450" y="220" width="140" height="70" as="geometry" />
+        </mxCell>
+        
+        <!-- Use Case 3 -->
+        <mxCell id="7" value="Chiffrer les&#xa;documents (client)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12" vertex="1" parent="1">
+          <mxGeometry x="280" y="310" width="140" height="70" as="geometry" />
+        </mxCell>
+        
+        <!-- Use Case 4 -->
+        <mxCell id="8" value="Partager des&#xa;documents" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12" vertex="1" parent="1">
+          <mxGeometry x="450" y="400" width="140" height="70" as="geometry" />
+        </mxCell>
+        
+        <!-- Use Case 5 -->
+        <mxCell id="9" value="Consulter le&#xa;journal d'audit" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12" vertex="1" parent="1">
+          <mxGeometry x="280" y="490" width="140" height="70" as="geometry" />
+        </mxCell>
+        
+        <!-- Use Case 6 -->
+        <mxCell id="10" value="Gérer les&#xa;membres (RBAC)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12" vertex="1" parent="1">
+          <mxGeometry x="450" y="580" width="140" height="70" as="geometry" />
+        </mxCell>
+        
+        <!-- Relations Utilisateur -->
+        <mxCell id="11" style="edgeStyle=none;rounded=0;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=none;jettySize=auto;orthogonalLoop=1" edge="1" parent="1" source="3" target="5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="12" style="edgeStyle=none;rounded=0;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=none;jettySize=auto;orthogonalLoop=1" edge="1" parent="1" source="3" target="6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="13" style="edgeStyle=none;rounded=0;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=none;jettySize=auto;orthogonalLoop=1" edge="1" parent="1" source="3" target="7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="14" style="edgeStyle=none;rounded=0;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=none;jettySize=auto;orthogonalLoop=1" edge="1" parent="1" source="3" target="8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="15" style="edgeStyle=none;rounded=0;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=none;jettySize=auto;orthogonalLoop=1" edge="1" parent="1" source="3" target="9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Relations Admin -->
+        <mxCell id="16" style="edgeStyle=none;rounded=0;html=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;endArrow=none;jettySize=auto;orthogonalLoop=1" edge="1" parent="1" source="4" target="10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="17" style="edgeStyle=none;rounded=0;html=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;endArrow=none;jettySize=auto;orthogonalLoop=1" edge="1" parent="1" source="4" target="6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Include relation -->
+        <mxCell id="18" value="«include»" style="edgeStyle=none;rounded=0;html=1;endArrow=open;endFill=0;jettySize=auto;orthogonalLoop=1;fontSize=11;fontColor=#FF0000;dashed=1" edge="1" parent="1" source="6" target="7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Légende -->
+        <mxCell id="19" value="Légende:&#xa;• Acteur principal: Utilisateur&#xa;• Acteur secondaire: Admin Org&#xa;• Relations: Associations UML&#xa;• «include»: Dépendance obligatoire" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;fontColor=#666666" vertex="1" parent="1">
+          <mxGeometry x="20" y="720" width="250" height="60" as="geometry" />
+        </mxCell>
+        
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

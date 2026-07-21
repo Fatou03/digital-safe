@@ -1,0 +1,58 @@
+<mxfile host="app.diagrams.net" modified="2026-04-19T00:00:00.000Z" agent="Cursor" version="22.1.0">
+  <diagram id="ext1" name="Extensions v2026">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="t1" value="Cas d&#39;usage ajoutés / précisés (alignés projet)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="520" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="a1" value="Gestionnaire / Admin / Super-admin" style="shape=umlActor;verticalLabelPosition=bottom;html=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="80" y="120" width="30" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="u1" value="Consulter le journal d&#39;audit par membre (filtre)" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="220" y="100" width="260" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="u2" value="Voir fiche membre (photo, rôle, activité)" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="220" y="180" width="260" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="a2" value="Particulier (compte INDIVIDUAL)" style="shape=umlActor;verticalLabelPosition=bottom;html=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="80" y="320" width="30" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="u3" value="Configurer protections personnelles (copie / capture / filigrane) avec avertissement" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="220" y="280" width="320" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="u4" value="Déposer / modifier photo de profil" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="220" y="360" width="280" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="u5" value="Uploader avec nature de document (+ libellé si « Autre »)" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="220" y="430" width="340" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="u6" value="Trier / regrouper documents (nom, nature, A–Z)" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="220" y="510" width="300" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="n1" value="Organisation : politique stricte (anti-copie, anti-capture) ; téléchargement autorisé selon droits — cf. paramètres serveur" style="shape=note;whiteSpace=wrap;html=1;size=16;fillColor=#fff4cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="600" y="100" width="380" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" parent="1" source="a1" target="u1" edge="1" style="endArrow=classic;html=1;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" parent="1" source="a1" target="u2" edge="1" style="endArrow=classic;html=1;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" parent="1" source="a2" target="u3" edge="1" style="endArrow=classic;html=1;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" parent="1" source="a2" target="u4" edge="1" style="endArrow=classic;html=1;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" parent="1" source="a2" target="u5" edge="1" style="endArrow=classic;html=1;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" parent="1" source="a2" target="u6" edge="1" style="endArrow=classic;html=1;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

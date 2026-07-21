@@ -1,0 +1,215 @@
+<mxfile host="app.diagrams.net" modified="2026-04-24T14:05:00.000Z" agent="Qoder AI" version="24.0.0" type="device">
+  <diagram id="sequence-upload" name="Séquence Upload Document">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- Lifelines -->
+        
+        <!-- Utilisateur -->
+        <mxCell id="2" value="Utilisateur" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="80" y="40" width="40" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="3" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="100" y="100" width="20" height="800" as="geometry" />
+        </mxCell>
+        
+        <!-- Client Flutter -->
+        <mxCell id="4" value="Client Flutter&#xa;(Navigateur)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;collapsible=0;container=1;recursiveResize=0;horizontal=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="220" y="40" width="180" height="900" as="geometry" />
+        </mxCell>
+        
+        <!-- Backend API -->
+        <mxCell id="5" value="Backend API&#xa;(Spring Boot)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;collapsible=0;container=1;recursiveResize=0;horizontal=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="480" y="40" width="180" height="900" as="geometry" />
+        </mxCell>
+        
+        <!-- MinIO -->
+        <mxCell id="6" value="MinIO&#xa;(Storage)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;collapsible=0;container=1;recursiveResize=0;horizontal=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="740" y="40" width="160" height="900" as="geometry" />
+        </mxCell>
+        
+        <!-- PostgreSQL -->
+        <mxCell id="7" value="PostgreSQL&#xa;(Database)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;collapsible=0;container=1;recursiveResize=0;horizontal=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="960" y="40" width="160" height="900" as="geometry" />
+        </mxCell>
+        
+        <!-- Activation boxes -->
+        
+        <!-- Client Flutter activation 1 - Chiffrement -->
+        <mxCell id="8" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="300" y="120" width="20" height="280" as="geometry" />
+        </mxCell>
+        
+        <!-- Backend API activation 1 - Validation -->
+        <mxCell id="9" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="560" y="420" width="20" height="180" as="geometry" />
+        </mxCell>
+        
+        <!-- MinIO activation -->
+        <mxCell id="10" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="810" y="480" width="20" height="80" as="geometry" />
+        </mxCell>
+        
+        <!-- PostgreSQL activation 1 -->
+        <mxCell id="11" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="580" width="20" height="80" as="geometry" />
+        </mxCell>
+        
+        <!-- PostgreSQL activation 2 -->
+        <mxCell id="12" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="680" width="20" height="60" as="geometry" />
+        </mxCell>
+        
+        <!-- Messages -->
+        
+        <!-- 1. Utilisateur choisit fichier -->
+        <mxCell id="13" value="1. Choisir fichier à uploader" style="html=1;verticalAlign=bottom;endArrow=block;entryX=0;entryY=0;entryDx=0;entryDy=0;exitX=1;exitY=0.3;exitDx=0;exitDy=0;fontSize=11;fontColor=#333333;" edge="1" parent="1" source="2" target="4">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="120" y="130" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- 2. Générer DEK aléatoire -->
+        <mxCell id="14" value="2. Générer Data Encryption Key (DEK) aléatoire" style="html=1;verticalAlign=bottom;endArrow=block;entryX=0;entryY=0;entryDx=0;entryDy=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;fontSize=11;fontColor=#333333;" edge="1" parent="1" target="4">
+          <mxGeometry x="-0.1" y="20" relative="1" as="geometry">
+            <mxPoint x="310" y="150" as="sourcePoint" />
+            <Array as="points">
+              <mxPoint x="330" y="150" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- 3. Chiffrer document AES-256-GCM -->
+        <mxCell id="15" value="3. Chiffrer document avec AES-256-GCM&#xa;(nonce aléatoire + tag d'auth)" style="html=1;verticalAlign=bottom;endArrow=block;entryX=0;entryY=0;entryDx=0;entryDy=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;fontSize=11;fontColor=#333333;" edge="1" parent="1" target="4">
+          <mxGeometry x="-0.1" y="20" relative="1" as="geometry">
+            <mxPoint x="310" y="190" as="sourcePoint" />
+            <Array as="points">
+              <mxPoint x="330" y="190" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Note: Zero-Knowledge -->
+        <mxCell id="16" value="⚡ Chiffrement côté client&#xa;Le serveur ne verra JAMAIS&#xa;le document en clair!" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#FFFFCC;size=16;fontSize=10;fontColor=#FF0000;align=left;" vertex="1" parent="1">
+          <mxGeometry x="140" y="195" width="150" height="65" as="geometry" />
+        </mxCell>
+        
+        <!-- 4. Chiffrer DEK avec clé maître -->
+        <mxCell id="17" value="4. Chiffrer DEK avec clé maître utilisateur&#xa;(X25519 key exchange)" style="html=1;verticalAlign=bottom;endArrow=block;entryX=0;entryY=0;entryDx=0;entryDy=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;fontSize=11;fontColor=#333333;" edge="1" parent="1" target="4">
+          <mxGeometry x="-0.1" y="20" relative="1" as="geometry">
+            <mxPoint x="310" y="280" as="sourcePoint" />
+            <Array as="points">
+              <mxPoint x="330" y="280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- 5. Signer avec Ed25519 -->
+        <mxCell id="18" value="5. Signer métadonnées avec clé Ed25519" style="html=1;verticalAlign=bottom;endArrow=block;entryX=0;entryY=0;entryDx=0;entryDy=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;fontSize=11;fontColor=#333333;" edge="1" parent="1" target="4">
+          <mxGeometry x="-0.1" y="20" relative="1" as="geometry">
+            <mxPoint x="310" y="340" as="sourcePoint" />
+            <Array as="points">
+              <mxPoint x="330" y="340" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- 6. POST /api/documents -->
+        <mxCell id="19" value="6. POST /api/documents&#xa;(fichier chiffré + métadonnées + JWT)" style="html=1;verticalAlign=bottom;endArrow=block;entryX=0;entryY=0;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;fontSize=11;fontColor=#333333;" edge="1" parent="1" source="4" target="5">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="400" y="430" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- 7. Vérifier JWT et permissions -->
+        <mxCell id="20" value="7. Vérifier token JWT et permissions RBAC" style="html=1;verticalAlign=bottom;endArrow=block;entryX=0;entryY=0;entryDx=0;entryDy=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;fontSize=11;fontColor=#333333;" edge="1" parent="1" target="5">
+          <mxGeometry x="-0.1" y="20" relative="1" as="geometry">
+            <mxPoint x="570" y="460" as="sourcePoint" />
+            <Array as="points">
+              <mxPoint x="590" y="460" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- 8. PUT object MinIO -->
+        <mxCell id="21" value="8. PUT object&#xa;(fichier chiffré)" style="html=1;verticalAlign=bottom;endArrow=block;entryX=0;entryY=0;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;fontSize=11;fontColor=#333333;" edge="1" parent="1" source="5" target="6">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="660" y="490" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- 9. MinIO response -->
+        <mxCell id="22" value="9. 200 OK&#xa;(ETag, versionId)" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;entryX=0;entryY=0;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;fontSize=11;fontColor=#333333;dashed=1;" edge="1" parent="1" source="6" target="5">
+          <mxGeometry x="0.1" y="10" relative="1" as="geometry">
+            <mxPoint x="720" y="530" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="750" y="530" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- 10. INSERT INTO document -->
+        <mxCell id="23" value="10. INSERT INTO document&#xa;(métadonnées, url MinIO, signature)" style="html=1;verticalAlign=bottom;endArrow=block;entryX=0;entryY=0;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;fontSize=11;fontColor=#333333;" edge="1" parent="1" source="5" target="7">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="740" y="590" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- 11. Document created -->
+        <mxCell id="24" value="11. Document ID créé" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;entryX=0;entryY=0;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;fontSize=11;fontColor=#333333;dashed=1;" edge="1" parent="1" source="7" target="5">
+          <mxGeometry x="0.1" y="10" relative="1" as="geometry">
+            <mxPoint x="1010" y="630" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="980" y="630" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- 12. INSERT INTO journal -->
+        <mxCell id="25" value="12. INSERT INTO journal&#xa;(action UPLOAD, résultat SUCCESS)" style="html=1;verticalAlign=bottom;endArrow=block;entryX=0;entryY=0;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;fontSize=11;fontColor=#333333;" edge="1" parent="1" source="5" target="7">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="740" y="690" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- 13. 201 Created -->
+        <mxCell id="26" value="13. 201 Created&#xa;(documentId, url)" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;entryX=0;entryY=0;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;fontSize=11;fontColor=#333333;" edge="1" parent="1" source="5" target="4">
+          <mxGeometry x="0.1" y="10" relative="1" as="geometry">
+            <mxPoint x="480" y="730" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="460" y="730" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- 14. Afficher succès -->
+        <mxCell id="27" value="14. Afficher succès&#xa;Document uploadé et chiffré ✓" style="html=1;verticalAlign=bottom;endArrow=block;entryX=0;entryY=0;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;fontSize=11;fontColor=#333333;" edge="1" parent="1" source="4" target="2">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="220" y="760" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Notes explicatives -->
+        
+        <!-- Note: Chiffrement côté client -->
+        <mxCell id="28" value="🔐 Zone de chiffrement côté client&#xa;• Génération DEK aléatoire&#xa;• Chiffrement AES-256-GCM&#xa;• Chiffrement DEK (X25519)&#xa;• Signature (Ed25519)&#xa;&#xa;Le serveur ne voit que des données chiffrées" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#DAE8FC;size=16;fontSize=10;fontColor=#333333;align=left;" vertex="1" parent="1">
+          <mxGeometry x="40" y="120" width="180" height="130" as="geometry" />
+        </mxCell>
+        
+        <!-- Note: Serveur Zero-Knowledge -->
+        <mxCell id="29" value="🛡️ Serveur Zero-Knowledge&#xa;• Valide JWT et permissions&#xa;• Stocke fichier chiffré&#xa;• Stocke métadonnées&#xa;• Trace dans journal&#xa;&#xa;Ne peut PAS déchiffrer le contenu!" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#FFF2CC;size=16;fontSize=10;fontColor=#333333;align=left;" vertex="1" parent="1">
+          <mxGeometry x="460" y="420" width="180" height="120" as="geometry" />
+        </mxCell>
+        
+        <!-- Légende -->
+        <mxCell id="30" value="Légende:&#xa;→ Message synchrone&#xa;- - → Message asynchrone (réponse)&#xa;▭ Boîte d'activation&#xa;&#xa;Couleurs:&#xa;👤 Utilisateur&#xa;🟢 Client Flutter (chiffrement)&#xa;🟡 Backend API (validation)&#xa;🔴 MinIO (stockage)&#xa;🟣 PostgreSQL (métadonnées)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="40" y="820" width="200" height="120" as="geometry" />
+        </mxCell>
+        
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
